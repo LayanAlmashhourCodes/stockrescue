@@ -174,9 +174,7 @@ def suggest_actions_sim(date, discount_pct=S.DEFAULT_DISCOUNT, approvals=None):
     pending_keys = set(zip(pending["to_store_id"], pending["product_id"], pending["arrival_date"]))
     active = earlier[earlier["type"] == "discount"]
     active_keys = set(zip(active["from_store_id"], active["product_id"]))
-    since = (pd.Timestamp(day) - pd.Timedelta(days=RESERVE_DAYS)).strftime("%Y-%m-%d")
-    moved = earlier[(earlier["type"] == "transfer") & (earlier["date"] >= since)]
-    reserved = set(moved["product_id"])
+    reserved = reserved = reserved_products(day, log)
 
     is_pending = [(a.type == "order" and (a.to_store_id, a.product_id, a.arrival_date) in pending_keys)
                   for a in actions.itertuples()]
@@ -200,6 +198,14 @@ def impact(date, approvals=None, include_day=False):
     with_appr = int(history["lost_sales_sar"].sum())
     return {"days": int(len(history)), "lost_no_action_sar": no_action,
             "lost_with_approvals_sar": with_appr, "saved_sar": no_action - with_appr}
+
+def reserved_products(date, approvals=None):
+    """المنتجات اللي انوافق على نقلها خلال آخر 30 يوم قبل date."""
+    day = pd.Timestamp(date).strftime("%Y-%m-%d")
+    log = _as_log(approvals)
+    since = (pd.Timestamp(day) - pd.Timedelta(days=RESERVE_DAYS)).strftime("%Y-%m-%d")
+    moved = log[(log["type"] == "transfer") & (log["date"] < day) & (log["date"] >= since)]
+    return set(moved["product_id"])
 
 
 if __name__ == "__main__":
