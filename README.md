@@ -132,7 +132,7 @@ Python, pandas, Streamlit, Altair, Chronos-Bolt, Groq, Google Colab, and Claude 
 
 ## Team
 
-- [Layan Al-Mashhour](https://github.com/LayanAlmashhourCodes)
-- [Areej Al-Asiri](https://github.com/AryjAlassiri)
-- [Sara Mohamed](https://github.com/sara-mohamedQ)
-- [Lina Al-Nami](https://github.com/linaalnami)
+- [Layan Almashhour](https://github.com/LayanAlmashhourCodes)
+- [Aryj Alassiri](https://github.com/AryjAlassiri)
+- [Sara Mohammmed](https://github.com/sara-mohamedQ)
+- [Lina Alnami](https://github.com/linaalnami)
